@@ -70,6 +70,7 @@ for user in users:
 - First-class functions and closures, including top-level function values.
 - Pattern matching with payload bindings and ranges.
 - Modules, package aliases, and clean `pkg:name` imports.
+- Native libraries and bridge for Rust, Go, C, and custom C-ABI libraries.
 - Automatic memory management with explicit, scoped opt-in manual control.
 - Cooperative tasks, channels, OS threads, and synchronization tools.
 - Cross-compilation to Windows x64, Linux x64, and Linux ARM64.
@@ -88,6 +89,7 @@ Or install from the Extensions panel using the downloaded `.vsix` file.
 - [Language Guide](docs/language-guide.md)
 - [Syntax Reference](docs/syntax-reference.md)
 - [Format & Style](docs/format-style.md)
+- [Native Libraries & Bridge](docs/bridge.md)
 - [Packages & Standard Library](docs/packages.md)
 - [Tooling Guide](docs/tooling.md)
 
@@ -111,6 +113,7 @@ Tooling includes:
 - `velocodex fmt` — deterministic formatter
 - `velocodex doc` — documentation generator
 - `velocodex lsp` — language server for editors
+- `velocodex bridge` — native library manifests, generated wrappers, and export checks
 - `velocodex lock` / `add` / `install` / `remove` — package management
 
 ## AI documentation
