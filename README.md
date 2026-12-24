@@ -58,6 +58,15 @@ for user in users:
 - Cooperative tasks, channels, OS threads, and synchronization tools.
 - Cross-compilation to Windows x64, Linux x64, and Linux ARM64.
 
+## VS Code extension
+
+Install the bundled Velocodex extension for syntax highlighting, smart indentation, snippets, diagnostics, hover, completion, semantic tokens, references, rename, and formatting:
+
+```sh
+code --install-extension assets/velocodex-vscode-0.3.0.vsix
+```
+
+Or install from the Extensions panel using the downloaded `.vsix` file.
 ## Documentation
 
 - [Language Guide](docs/language-guide.md)
