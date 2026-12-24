@@ -15,6 +15,27 @@ Velocodex is a modern native systems language with the feel of a script and the 
 - **Native everywhere** — build for Windows x64, Linux x64, and Linux ARM64.
 - **Batteries included** — formatter, documentation generator, language server, package manager, and a complete standard library in one executable.
 
+## Install with one command
+
+Linux x64 / ARM64:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh
+```
+
+Windows x64 (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex
+```
+
+The installer detects the platform, downloads the correct standalone binary, places `velocodex` on your user PATH, and verifies `velocodex --version`.
+
+If you use a custom domain, point it to the same script endpoint, for example:
+
+```sh
+curl -fsSL https://velocodex.dev/install | sh
+```
 ## Download
 
 Standalone compiler binaries:
