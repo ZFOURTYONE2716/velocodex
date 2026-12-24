@@ -1,0 +1,8 @@
+import "std:json" as json
+
+write_file("hello.txt", "hello from Velocodex")
+let text = read_file("hello.txt")
+println(text)
+
+let data = json.parse("{\"name\":\"velo\",\"ok\":true}")
+println(json.stringify(data))

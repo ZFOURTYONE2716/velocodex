@@ -1,0 +1,21 @@
+import "std:task" as tk
+import "std:thread" as th
+
+struct Job:
+    value: Int
+    result: Ptr
+
+dfn worker(arg: Ptr) -> Unit:
+    var value = 0
+    var result = @alloc(8)
+    [unlock-memory-partial]:
+        value = @load_u64(arg)
+        result = @pfrombits(@load_u64(@pfrombits(@pbits(arg) + 8)))
+        @store_u64(result, value + 1)
+    return
+
+let result = th.atomic_new(0)
+let job = Job(41, result)
+let task = tk.spawn(worker, job)
+tk.task_join(task)
+println(str(th.atomic_load(result)))

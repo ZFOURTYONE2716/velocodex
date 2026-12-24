@@ -1,0 +1,25 @@
+struct User:
+    name: Str
+    age: Int
+
+enum Status:
+    Active
+    Paused(Str)
+
+dfn describe(user: User, status: Status) -> Str:
+    match status:
+        case Status.Active:
+            return f"{user.name} is active"
+        case Status.Paused(reason):
+            return f"{user.name}: {reason}"
+        case _:
+            return user.name
+
+let users = [User("Ada", 36), User("Lin", 29)]
+for u in users:
+    println(describe(u, Status.Active))
+
+let double = dfn(x: Int) -> Int = x * 2
+dfn apply(f: dfn(Int) -> Int, x: Int) -> Int:
+    return f(x)
+println(str(apply(double, 21)))
