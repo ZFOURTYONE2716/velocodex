@@ -1,5 +1,5 @@
 #!/bin/sh
-# Velocodex installer for Linux x64 / Linux ARM64.
+# Velocodex installer for Linux x64 / ARM64 and Windows x64 (Git Bash / MSYS).
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh
 # Options:
@@ -25,14 +25,29 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-case "$(uname -s)" in
-  Linux) ;;
-  *) echo "Unsupported OS: $(uname -s) (use install.ps1 for Windows)" >&2; exit 1 ;;
-esac
-case "$(uname -m)" in
-  x86_64|amd64) ASSET="velocodex-linux-x64" ;;
-  aarch64|arm64) ASSET="velocodex-linux-arm64" ;;
-  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+OS_NAME="$(uname -s)"
+ARCH="$(uname -m)"
+BIN_NAME="velocodex"
+
+case "$OS_NAME" in
+  Linux*)
+    case "$ARCH" in
+      x86_64|amd64) ASSET="velocodex-linux-x64" ;;
+      aarch64|arm64) ASSET="velocodex-linux-arm64" ;;
+      *) echo "Unsupported Linux architecture: $ARCH" >&2; exit 1 ;;
+    esac
+    ;;
+  MINGW*|MSYS*|CYGWIN*)
+    case "$ARCH" in
+      x86_64|amd64) ASSET="velocodex-windows-x64.exe" ;;
+      *) echo "Unsupported Windows architecture: $ARCH" >&2; exit 1 ;;
+    esac
+    BIN_NAME="velocodex.exe"
+    ;;
+  *)
+    echo "Unsupported OS: $OS_NAME" >&2
+    exit 1
+    ;;
 esac
 
 if [ "$VERSION" = "latest" ]; then
@@ -54,21 +69,28 @@ else
   echo "curl or wget is required." >&2; exit 1
 fi
 chmod +x "$TMP"
-mv "$TMP" "$PREFIX/velocodex"
+mv "$TMP" "$PREFIX/$BIN_NAME"
 trap - EXIT INT TERM
 
-BIN="$PREFIX/velocodex"
+BIN="$PREFIX/$BIN_NAME"
 echo "Installed: $BIN"
 "$BIN" --version || true
 
-case ":$PATH:" in
-  *":$PREFIX:"*) ;;
-  *)
-    echo
-    echo "Add Velocodex to your PATH:"
-    echo "export PATH=\"$PREFIX:\$PATH\""
-    echo
-    echo "For bash/zsh, add to ~/.profile or ~/.zshrc:"
-    echo "echo 'export PATH=\"$PREFIX:\$PATH\"' >> ~/.profile"
-    ;;
-esac
+# On Windows (Git Bash/MSYS), add the install directory to the Windows user PATH.
+if [ "$BIN_NAME" = "velocodex.exe" ] && command -v powershell.exe >/dev/null 2>&1; then
+  WIN_PREFIX="$(cygpath -w "$PREFIX" 2>/dev/null || printf '%s' "$PREFIX")"
+  powershell.exe -NoProfile -Command "\$p=[Environment]::GetEnvironmentVariable('Path','User'); if ((\$p -split ';') -notcontains '$WIN_PREFIX') { [Environment]::SetEnvironmentVariable('Path', (\$p.TrimEnd(';') + ';' + '$WIN_PREFIX'), 'User') }" >/dev/null 2>&1 || true
+  echo "Added $PREFIX to your Windows user PATH. Restart your terminal."
+else
+  case ":$PATH:" in
+    *":$PREFIX:"*) ;;
+    *)
+      echo
+      echo "Add Velocodex to your PATH:"
+      echo "export PATH=\"$PREFIX:\$PATH\""
+      echo
+      echo "For bash/zsh, add to ~/.profile or ~/.zshrc:"
+      echo "echo 'export PATH=\"$PREFIX:\$PATH\"' >> ~/.profile"
+      ;;
+  esac
+fi
