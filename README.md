@@ -116,7 +116,7 @@ Tooling includes:
 - `velocodex bridge` — native library manifests, generated wrappers, and export checks
 - `velocodex lock` / `add` / `install` / `remove` — package management
 
-## AI documentation
+## Documentation for AI
 
 Use the native Velocodex MCP documentation server for full language, syntax, style, package API, and tooling docs:
 
