@@ -21,6 +21,38 @@ The generated wrapper uses the native calling convention of the target platform.
 
 Native libraries are loaded by the compiled executable at runtime, so ship the `.dll` next to your executable on Windows or the `.so` next to it on Linux x64.
 
+## std:bridge helpers
+
+For hand-written or generated FFI wrappers, import the standard bridge helpers:
+
+```velo
+import "std:bridge" as b
+```
+
+| Helper | Purpose |
+|---|---|
+| `b.str_from_bytes(ptr, len)` | Copy `len` native bytes into an owned Velocodex `Str` |
+| `b.take_str(ptr, len)` | Take ownership of a native byte view by copying it into a `Str` |
+| `b.str_borrow(s)` | Borrow a `Str` as `(Ptr, Int)` for one call (no copy) |
+| `b.cstr_borrow(s)` | Allocate a temporary NUL-terminated copy of a `Str` |
+| `b.free_cstr(ptr)` | Free a buffer returned by `cstr_borrow` |
+| `b.with_str(s, callback)` | Run `callback(ptr, len)` with a borrowed view for one call |
+| `b.with_cstr(s, callback)` | Run `callback(ptr)` with a temporary NUL-terminated copy, then free it |
+
+Example:
+
+```velo
+import "std:bridge" as b
+
+let name = "Ada"
+let p = b.cstr_borrow(name)
+let len = 3
+let copy = b.str_from_bytes(p, len)
+b.free_cstr(p)
+println(copy)          // Ada
+```
+
+The borrowed pointer from `str_borrow`/`with_str` is valid only for the call. `str_from_bytes`, `take_str`, and the `with_*` callbacks copy at the boundary; native code must never retain a Velocodex `Str` pointer after the call returns.
 ## Quick start
 
 Create a bridge project for a Rust, Go, or C library:
