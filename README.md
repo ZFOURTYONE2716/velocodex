@@ -31,11 +31,6 @@ irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 
 
 The installer detects the platform, downloads the correct standalone binary, places `velocodex` on your user PATH, and verifies `velocodex --version`.
 
-If you use a custom domain, point it to the same script endpoint, for example:
-
-```sh
-curl -fsSL https://velocodex.dev/install | sh
-```
 ## Download
 
 Standalone compiler binaries:
