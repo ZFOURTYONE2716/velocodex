@@ -1,4 +1,4 @@
-# Velocodex
+# Velocodex - Alpha Release
 
 > **Velocity Coding Experience**
 
