@@ -34,7 +34,7 @@ version = "0.1.0"
 entry = "src/main.velo"
 
 [dependencies]
-http = "github:ZFOURTYONE2716/velo-http"
+http = "github:velocodex-dev/velo-http"
 shared = "../shared"
 ```
 

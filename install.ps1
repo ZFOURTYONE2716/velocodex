@@ -1,12 +1,12 @@
 # Velocodex installer for Windows x64.
 # Usage (PowerShell):
-#   irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/velocodex-dev/velocodex/main/install.ps1 | iex
 param(
     [string]$InstallDir = "$env:LOCALAPPDATA\Programs\velocodex",
     [string]$Version = "latest"
 )
 $ErrorActionPreference = "Stop"
-$repo = "ZFOURTYONE2716/velocodex"
+$repo = "velocodex-dev/velocodex"
 $asset = "velocodex-windows-x64.exe"
 if ($Version -eq "latest") {
     $url = "https://github.com/$repo/releases/latest/download/$asset"

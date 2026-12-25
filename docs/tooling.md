@@ -45,4 +45,4 @@ velocodex remove name
 ## AI documentation
 Full language, syntax, format, tooling, and package API documentation is available through the native MCP server:
 
-**https://github.com/ZFOURTYONE2716/velocodex-mcp**
+**https://github.com/velocodex-dev/velocodex-mcp**

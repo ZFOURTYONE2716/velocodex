@@ -1,13 +1,13 @@
 #!/bin/sh
 # Velocodex installer for Linux x64 / ARM64 and Windows x64 (Git Bash / MSYS).
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/velocodex-dev/velocodex/main/install.sh | sh
 # Options:
 #   --prefix DIR   install directory (default: $HOME/.local/bin)
 #   --version TAG  release tag (default: latest)
 set -eu
 
-REPO="${VELOCODEX_REPO:-ZFOURTYONE2716/velocodex}"
+REPO="${VELOCODEX_REPO:-velocodex-dev/velocodex}"
 PREFIX="${HOME:?}/.local/bin"
 VERSION="latest"
 

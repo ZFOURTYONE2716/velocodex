@@ -20,13 +20,13 @@ Velocodex is a modern native systems language with the feel of a script and the 
 Linux x64 / ARM64:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/velocodex-dev/velocodex/main/install.sh | sh
 ```
 
 Windows x64 (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/velocodex-dev/velocodex/main/install.ps1 | iex
 ```
 
 The installer detects the platform, downloads the correct standalone binary, places `velocodex` on your user PATH, and verifies `velocodex --version`.
@@ -120,7 +120,7 @@ Tooling includes:
 
 Use the native Velocodex MCP documentation server for full language, syntax, style, package API, and tooling docs:
 
-**https://github.com/ZFOURTYONE2716/velocodex-mcp**
+**https://github.com/velocodex-dev/velocodex-mcp**
 
 ## Examples
 
